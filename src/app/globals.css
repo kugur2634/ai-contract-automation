@@ -1,0 +1,229 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+/* Eş Zamanlı ve Pürüzsüz Global Tema Geçişi */
+html,
+body,
+div,
+span,
+header,
+main,
+section,
+button,
+input,
+label,
+p,
+h1,
+h2,
+h3,
+table,
+td,
+tr {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A4 Belge Görünümü */
+.a4-document-preview {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: #1a1a1a;
+  line-height: 1.6;
+  font-size: 11pt;
+  text-align: justify;
+}
+
+/* Semantik Sözleşme HTML Başlık ve Paragraf Stilleri */
+.a4-document-preview h1 {
+  font-size: 14pt;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.a4-document-preview h2,
+.a4-document-preview h3 {
+  font-size: 11.5pt;
+  font-weight: bold;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 2px;
+}
+
+.a4-document-preview p {
+  margin-bottom: 0.75rem;
+  text-indent: 1.5rem;
+}
+
+.a4-document-preview p.no-indent {
+  text-indent: 0;
+}
+
+.a4-document-preview ol,
+.a4-document-preview ul {
+  margin-left: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.a4-document-preview li {
+  margin-bottom: 0.35rem;
+}
+
+.a4-document-preview .signature-block {
+  margin-top: 3rem;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Koyu Temada A4 Belge Görünümü (Gözü Yormayan Koyu Kağıt) */
+.dark .a4-document-preview {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border: 1px solid #334155;
+}
+
+.dark .a4-document-preview h1 {
+  color: #ffffff;
+}
+
+.dark .a4-document-preview h2,
+.dark .a4-document-preview h3 {
+  color: #93c5fd;
+  border-bottom-color: #334155;
+}
+
+.dark .a4-document-preview p {
+  color: #cbd5e1;
+}
+
+.dark .a4-document-preview strong {
+  color: #f8fafc;
+}
+
+.dark .a4-document-preview span.text-blue-900 {
+  color: #60a5fa !important;
+}
+
+.dark .a4-document-preview span.text-amber-600 {
+  color: #fbbf24 !important;
+}
+
+.dark .a4-document-preview .border-b,
+.dark .a4-document-preview .border-t {
+  border-color: #334155 !important;
+}
+
+.dark .a4-document-preview .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* Baskı / PDF Medya Kuralları */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm;
+  }
+
+  body {
+    background: transparent !important;
+    color: #000000 !important;
+  }
+
+  /* Yazdırma anında UI elemanlarını tamamen gizle */
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  .a4-document-preview {
+    width: 100% !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    font-size: 11pt !important;
+  }
+
+  .a4-document-preview h1,
+  .a4-document-preview h2,
+  .a4-document-preview h3,
+  .a4-document-preview p,
+  .a4-document-preview table,
+  .a4-document-preview .signature-block {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Koyu tema olsa dahi baskıda kağıt her zaman beyaz ve yazılar siyah çıkar */
+  .dark .a4-document-preview {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .dark .a4-document-preview h1,
+  .dark .a4-document-preview h2,
+  .dark .a4-document-preview h3,
+  .dark .a4-document-preview p,
+  .dark .a4-document-preview strong,
+  .dark .a4-document-preview span,
+  .dark .a4-document-preview td {
+    color: #000000 !important;
+  }
+}
+
+/* Şık ve Belirgin Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
